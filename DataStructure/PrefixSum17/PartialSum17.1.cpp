@@ -18,6 +18,7 @@ int rangeSum(const vector<int>& psum, int a, int b) {
     return psum[b] - psum[a - 1];
 }
 
+// 제곱합 vector와 , 부분합 벡터가 주어질때 분산을 구하는 함수.
 // 분산 = (각 원소 - 평균)의 제곱의 합 / 원소 개수  전개시  a^2 - 2a*평균 + 평균^2
 double variance(const vector<int>& sqpsum,
                 const vector<int>& psum, int a, int b  ) {
