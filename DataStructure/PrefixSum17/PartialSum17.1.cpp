@@ -1,12 +1,27 @@
 
+#include <iostream>
+#include <vector>
+using namespace std;
 
 vector<int> partialSum(const vector<int>& arr) {
-    int n = arr.size();
-    vector<int> prefixSum(n + 1, 0); // prefixSum[0] = 0
-
-    for (int i = 1; i <= n; ++i) {
-        prefixSum[i] = prefixSum[i - 1] + arr[i - 1];
+    vector<int> partialSum(arr.size()); // 
+    partialSum[0] = arr[0];
+    for (int i = 1; i < arr.size(); ++i) {
+        partialSum[i] = partialSum[i - 1] + arr[i];
     }
 
-    return prefixSum;
+    return partialSum;
 }
+
+int rangeSum(const vector<int>& psum, int a, int b) {
+    if(a==0) return psum[b];
+    return psum[b] - psum[a - 1];
+}
+
+// 분산 = (각 원소 - 평균)의 제곱의 합 / 원소 개수  전개시  a^2 - 2a*평균 + 평균^2
+double variance(const vector<int>& sqpsum,
+                const vector<int>& psum, int a, int b  ) {
+                    double mean = (double)rangeSum(psum,a,b)/(b-a+1);
+                    double ret = (double)rangeSum(sqpsum,a,b)/(b-a+1) -2*mean*rangeSum(psum,a,b) +(b-a+1)*mean*mean;
+                    return ret /(b-a+1);
+                }
