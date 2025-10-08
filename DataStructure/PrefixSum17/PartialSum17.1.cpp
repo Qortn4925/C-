@@ -26,3 +26,16 @@ double variance(const vector<int>& sqpsum,
                     double ret = (double)rangeSum(sqpsum,a,b)/(b-a+1) -2*mean*rangeSum(psum,a,b) +(b-a+1)*mean*mean;
                     return ret /(b-a+1);
                 }
+
+//2차원 배열의 부분합.
+// 2차원 배열의 부분합이 주어질때, 2차원 구간의 부분합 반환.
+int twoDimensionSum(vector<vector<int>>& psum , int y1, int x1, int y2, int x2){
+    int ret = psum[y2][x2];
+    if(y1>0) ret-=psum[y1-1][x2];
+    if(x1>0) ret-=psum[y2-1][x1];
+    if(y1>0 &&x1>0)  ret+= psum[y1-1][x1-1];
+
+    return ret;
+
+
+}
